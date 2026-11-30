@@ -1,48 +1,53 @@
 # Main Menu — Elyzium
 
+**English** · [Українська](README.uk.md)
+
 Server main menu item: info, rules, ranks, commands, promo codes and shortcuts to other plugins.
 
-> 🇺🇦 Головне меню сервера: інфо, історія, правила, ранги, команди, промокод
-
-Part of the **Elyzium Network** plugin set by Timoxa Craft Studio (Minecraft Bedrock, [Endstone](https://github.com/EndstoneMC/endstone)).
-
 ## Features
-- see description above
+- Server main menu item: info, rules, ranks, commands, promo codes and shortcuts to other plugins.
 
-## Install
-1. Download `endstone_main_menu-1.0.0-py3-none-any.whl` from the latest **Release** of this repo.
-2. Put the `.whl` file into the `plugins/` folder of your Endstone server.
-3. Restart the server. The config appears in `plugins/main_menu/config.toml` (the plugin data folder) on first start.
+## Installation
+1. Open **Releases** on the right and download **`endstone_main_menu-1.0.0-py3-none-any.whl`** from the latest release.
+2. Copy the `.whl` file into the `plugins/` folder of your [Endstone](https://github.com/EndstoneMC/endstone) server.
+3. Restart the server. In the console you should see `Enabling main_menu`.
 
-Requirements: Endstone 0.11+, Bedrock Dedicated Server 1.26.60+, Python 3.10+.
+**Requirements:** Endstone 0.11 or newer, Bedrock Dedicated Server 1.26.60+, Python 3.10+.
 
-### Works with
-- elyzium-ranks (optional, extra features)
-- elyzium-promo (optional, extra features)
-- elyzium-territory (optional, extra features)
-- elyzium-shops (optional, extra features)
-- elyzium-accessories (optional, extra features)
-- elyzium-arena (optional, extra features)
+### Other Elyzium plugins
+- **elyzium-ranks** — optional, enables extra features
+- **elyzium-promo** — optional, enables extra features
+- **elyzium-territory** — optional, enables extra features
+- **elyzium-shops** — optional, enables extra features
+- **elyzium-accessories** — optional, enables extra features
+- **elyzium-arena** — optional, enables extra features
 
 ## Commands
-- `/menu`
+| Command | What it does | Usage |
+|---|---|---|
+| `/menu` | Server main menu | `/menu` |
 
 ## Permissions
-| Permission | Description | Default |
+| Permission | Gives | Default |
 |---|---|---|
-| `mainmenu.use` | Відкриття головного меню | True |
+| `mainmenu.use` | Open the main menu | everyone |
+
+Grant permissions with any permission plugin (on Elyzium: [elyzium-ranks](https://github.com/Maxim6321ua/elyzium-ranks), `/rank`).
+
+## Configuration
+The default config is `src/endstone_main_menu/config.toml`; on first start it is copied to `plugins/main_menu/config.toml` in the server folder (edit it there, then restart). Comments in the file are in Ukrainian. Top-level sections/options: `open_item`, `open_cooldown`, `menu`, `info`, `history`, `rules`, `commands`, `staff_help`, `economy`, `promo`, `ranks`.
 
 ## Languages
-Texts are lang keys `ely.*`: Ukrainian for players whose game is in Ukrainian, English for everyone else. Server-side texts come from the bundled `lang.json`; forms and chat texts sent as translatable keys need the **Elyzium Texts** resource pack (repo `elyzium-i18n`, or the `elyzium-leaderboards-pack` RP).
+Every text is a lang key `ely.*`: players whose game is in Ukrainian see Ukrainian, everyone else sees English. Server-side texts use the `lang.json` bundled in the wheel. Forms and translatable chat messages are translated by the client, so install the **Elyzium Texts** resource pack from [elyzium-i18n](https://github.com/Maxim6321ua/elyzium-i18n) (without it players see raw keys like `ely.arena.title`).
+
 ## Notes
 Opens other Elyzium plugins when they are installed; the menu UI look comes from **elyzium-menu-ui**.
 
-## Build from source
+## Building from source
 ```bash
 pip install build
-python -m build --wheel
+python -m build --wheel   # the wheel appears in dist/
 ```
-The wheel is written to `dist/`.
 
 ---
-Private repository of Timoxa Craft Studio. Version 1.0.0.
+Private repository of Timoxa Craft Studio (TCS). Part of the Elyzium Network plugin set.
