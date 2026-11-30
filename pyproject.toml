@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "endstone-main-menu"
+version = "1.0.0"
+description = "Головне меню сервера: інфо, історія, правила, ранги, команди, промокод"
+requires-python = ">=3.10"
+dependencies = ["endstone>=0.11.0"]
+
+[project.entry-points.endstone]
+main_menu = "endstone_main_menu:MainMenuPlugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/endstone_main_menu"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/endstone_main_menu/lang.json" = "endstone_main_menu/lang.json"
